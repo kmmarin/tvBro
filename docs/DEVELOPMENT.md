@@ -43,7 +43,7 @@ feature/xyz ──PR──> dev ──merge──> main ──tag vX.Y.Z──> 
    - [ ] No open critical or high security issue (GitHub security advisories and issues labelled
      `security`); medium ones are fixed or have a documented reason.
    - [ ] CI green on `main`: tests (shared, Android, desktop, web), `check_private.py`, gitleaks,
-     wrapper validation, osv-scanner; no new Dependabot alerts above low.
+     wrapper validation, osv-scanner, Gradle libraries against OSV.
    - [ ] Secure defaults unchanged (see CONTRIBUTING.md: sessions + CSRF + Host checks on, secrets encrypted, TLS verified,
      no unrestricted outbound fetch).
    - [ ] Changelog file for the new versionCode written; docs/PARITY.md and docs/THIRD_PARTY.md current.

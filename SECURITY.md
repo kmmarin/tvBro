@@ -29,11 +29,11 @@ repository's releases.
   nothing if any job fails.
 - **CI on every push and pull request** (`.github/workflows/ci.yml`): unit and UI tests for shared code,
   Android, desktop and the web server / frontend; gitleaks (secrets in code and history);
-  osv-scanner (known-vulnerable dependencies); Gradle wrapper validation; `tools/check_private.py`
-  (private addresses, home paths, keys, keystores). Pushes also submit the Gradle dependency graph so
-  GitHub raises Dependabot alerts.
+  osv-scanner (known-vulnerable Rust and Python dependencies); `tools/check_gradle_osv.py` (the Gradle
+  libraries that ship in the Android and desktop apps, against the OSV database); Gradle wrapper
+  validation; `tools/check_private.py` (private addresses, home paths, keys, keystores).
 - **Dependencies.** Gradle versions are pinned; known-vulnerable transitive versions are overridden
-  (Bouncy Castle >= 1.85 in the Android app). The web app's hls.js and mpegts.js are fetched at pinned
+  (Bouncy Castle >= 1.85 in the Android and desktop apps, Guava >= 33.7.2 in the Android app). The web app's hls.js and mpegts.js are fetched at pinned
   versions and checked against SHA-256 hashes. No proprietary SDKs, analytics or ads.
 - **Signed releases.** Android release APKs are signed with one tvBro key kept offline; Android itself
   rejects updates signed with another key. The certificate fingerprint is below.

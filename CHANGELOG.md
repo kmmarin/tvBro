@@ -3,15 +3,30 @@
 All notable changes to tvBro. Versions follow `MAJOR.MINOR.PATCH`; the Android app's version code is
 `MAJOR * 10000 + MINOR * 100 + PATCH`.
 
-## Unreleased
+## 0.3.5
 
-### Fixed
-- Release workflow: only the android, windows and pi artifacts go into a release.
+A security update of libraries; no new features. Update if you save recordings to a network share.
 
 ### Security
-- Rust core: `serde_json` 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659) and `serde` 1.0.230.
-- Android and desktop: Bouncy Castle 1.85; Android: Guava 33.7.2 (published advisories in the older versions).
+- **Network share (SMB)**, Android and desktop: Bouncy Castle 1.85 replaces 1.80, which has six published
+  advisories, two of them rated critical. One can be reached in tvBro: the reply a share server sends during login
+  could be nested so deeply that reading it overflows the stack (GHSA-qp49-qgx5-5m26), so a malicious or
+  taken-over server, or someone altering the traffic on your network, could crash the app. Version 1.85
+  refuses such a reply. It only concerns you if a network share is set up. We found no way to reach the
+  other five, including the two critical ones: tvBro and its SMB library do not use those parts (GOST
+  encryption, certificate name rules, RSA signatures, FrodoKEM, LDAP): GHSA-574f-3g2m-x479,
+  GHSA-9pwp-9qqc-pr26, GHSA-cggx-vw4r-j93f, GHSA-p93r-85wp-75v3, GHSA-c3fc-8qff-9hwx.
+- **Android**: Guava 33.7.2 replaces 33.0.0 (GHSA-xxph-c9ww-hj94, rated high: memory exhaustion when reading
+  serialized Java objects from an attacker). We found no way to reach it: tvBro does not read such objects from
+  the network or from files you open.
+- **Rust core**: `serde_json` 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659) and `serde`
+  1.0.230. From reading the code, the affected features are not used in tvBro.
+- 0.3.4 and earlier contain the old versions. Three of the Bouncy Castle advisories were already public when 0.3.4
+  came out; our checks did not cover the Gradle libraries. They do now: every CI run compares the libraries
+  that ship in the Android and desktop apps with the OSV database and fails on a known advisory.
 
+### Fixed
+- Release workflow: only the Android, Windows and Raspberry Pi packages go into a release.
 ## 0.3.4 (Android)
 
 ### Added

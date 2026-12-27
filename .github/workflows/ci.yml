@@ -47,6 +47,16 @@ jobs:
           curl -fsSL -o osv-scanner https://github.com/google/osv-scanner/releases/download/v2.0.2/osv-scanner_linux_amd64
           chmod +x osv-scanner
           ./osv-scanner scan source -r . || { echo "::warning::osv-scanner reported known vulnerabilities"; exit 1; }
+      # osv-scanner cannot see the Gradle libraries (no lockfile): resolve what ships in the apps and ask OSV directly.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Gradle libraries against OSV
+        run: |
+          ./gradlew --no-daemon -q -I tools/resolved-libs.init.gradle :app:resolvedLibs :desktop:resolvedLibs > "$RUNNER_TEMP/libs.txt"
+          python3 tools/check_gradle_osv.py "$RUNNER_TEMP/libs.txt"
 
   android:
     name: Shared + Android tests, debug APK
