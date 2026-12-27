@@ -30,7 +30,7 @@ dependencies {
     implementation("org.xerial:sqlite-jdbc:3.46.1.3") // search index (FTS4), same engine as Android's SQLite
     constraints {
         // jcifs-ng 2.1.10 pulls bcprov 1.76: CVE-2024-29857, CVE-2024-30171, CVE-2024-30172 (fixed 1.78), CVE-2025-8916 (1.79)
-        implementation("org.bouncycastle:bcprov-jdk18on:1.80") { because("security fixes over the 1.76 that jcifs-ng asks for") }
+        implementation("org.bouncycastle:bcprov-jdk18on:1.85") { because("security fixes over the 1.76 that jcifs-ng asks for") }
     }
     testImplementation("junit:junit:4.13.2")
     testImplementation(compose.desktop.uiTestJUnit4) // headless UI tests of the TV screen's focus rules

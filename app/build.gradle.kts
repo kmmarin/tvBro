@@ -216,7 +216,9 @@ dependencies {
 
     constraints {
         // jcifs-ng 2.1.10 pulls bcprov 1.76 (CVE-2024-29857, CVE-2024-30171, CVE-2024-30172, CVE-2025-8916)
-        implementation("org.bouncycastle:bcprov-jdk18on:1.80") { because("security fixes over the 1.76 that jcifs-ng asks for") }
+        implementation("org.bouncycastle:bcprov-jdk18on:1.85") { because("security fixes over the 1.76 that jcifs-ng asks for") }
+        // Media3 / Work pull guava 33.0.0-android (GHSA-xxph-c9ww-hj94)
+        implementation("com.google.guava:guava:33.7.2-android") { because("security fix over the 33.0.0 that Media3 asks for") }
     }
 
     testImplementation("junit:junit:4.13.2")

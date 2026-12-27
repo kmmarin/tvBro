@@ -3,6 +3,15 @@
 All notable changes to tvBro. Versions follow `MAJOR.MINOR.PATCH`; the Android app's version code is
 `MAJOR * 10000 + MINOR * 100 + PATCH`.
 
+## Unreleased
+
+### Fixed
+- Release workflow: only the android, windows and pi artifacts go into a release.
+
+### Security
+- Rust core: `serde_json` 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659) and `serde` 1.0.230.
+- Android and desktop: Bouncy Castle 1.85; Android: Guava 33.7.2 (published advisories in the older versions).
+
 ## 0.3.4 (Android)
 
 ### Added

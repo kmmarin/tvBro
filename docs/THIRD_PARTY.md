@@ -17,12 +17,12 @@ Legend: **OK** = permissive / Apache-compatible, nothing to do beyond keeping no
 | AndroidX Media3 (ExoPlayer, HLS, UI, datasource-okhttp, extractor, decoder, container, database) | 1.4.1 | Apache-2.0 | OK |
 | AndroidX Security-crypto (EncryptedSharedPreferences) | 1.1.0-alpha06 | Apache-2.0 | OK |
 | Google Tink (via security-crypto) | 1.8.0 | Apache-2.0 | OK |
-| Guava, failureaccess, listenablefuture (via Work / Media3) | 33.0.0-android | Apache-2.0 | OK |
+| Guava, failureaccess, listenablefuture (via Work / Media3) | 33.7.2-android | Apache-2.0 | OK |
 | Gson (via Tink) | 2.8.9 | Apache-2.0 | OK |
 | OkHttp, Okio (Square) | 4.12.0 / 3.6.0 | Apache-2.0 | OK |
 | ZXing core (QR code for "Use your phone") | 3.5.3 | Apache-2.0 | OK |
 | jcifs-ng (SMB network share for recordings) | 2.1.10 | LGPL-2.1 | Note 1 |
-| Bouncy Castle bcprov (via jcifs-ng) | 1.76 | MIT-style (Bouncy Castle License) | OK |
+| Bouncy Castle bcprov (via jcifs-ng) | 1.85 | MIT-style (Bouncy Castle License) | OK |
 | SLF4J API (via jcifs-ng) | 1.7.36 | MIT | OK |
 | JNA (calls the Rust core from the UniFFI-generated Kotlin; `libjnidispatch.so`) | 5.15.0 | Apache-2.0 or LGPL-2.1 (dual; used under Apache-2.0) | OK |
 | tvBro Rust core `libtvbro_ffi.so` (`core/`, built from source) with its crates: UniFFI (MPL-2.0, unmodified), RustCrypto, rusqlite + bundled SQLite (public domain), serde, quick-xml, regex, url, ... | see `core/Cargo.lock` | Apache-2.0 / MIT / BSD-3-Clause / Zlib / Unicode-3.0 / MPL-2.0 (checked by `cargo deny`, `core/deny.toml`) | OK |
