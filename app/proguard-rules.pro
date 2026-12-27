@@ -9,11 +9,18 @@
 -keepclasseswithmembers class io.github.kmmarin.tvbro.** { kotlinx.serialization.KSerializer serializer(...); }
 -keep,includedescriptorclasses class io.github.kmmarin.tvbro.**$$serializer { *; }
 -keep class * extends com.google.crypto.tink.shaded.protobuf.GeneratedMessageLite { *; }
-# jcifs-ng (SMB recordings): reflection-free, but it references optional logging / JDK classes
+# jcifs-ng (SMB recordings): it references optional logging / JDK classes
 -dontwarn jcifs.**
 -dontwarn org.slf4j.**
 -dontwarn javax.servlet.**
 -keep class jcifs.** { *; }
+# jcifs-ng asks the Bouncy Castle provider for MD4 (NTLM login) and AESCMAC (SMB3 signing). The provider finds these
+# classes by name; without the rules R8 removes them and a login with a password fails.
+-keep class org.bouncycastle.jcajce.provider.digest.MD4 { *; }
+-keep class org.bouncycastle.jcajce.provider.digest.MD4$* { *; }
+-keep class org.bouncycastle.jcajce.provider.symmetric.AES { *; }
+-keep class org.bouncycastle.jcajce.provider.symmetric.AES$Mappings { *; }
+-keep class org.bouncycastle.jcajce.provider.symmetric.AES$AESCMAC { *; }
 # Release builds: no logcat output (stream URLs and provider names never reach the system log).
 # Diagnostics stay available in Settings > About (in-memory Diag ring).
 -assumenosideeffects class android.util.Log {

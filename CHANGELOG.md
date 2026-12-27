@@ -5,7 +5,7 @@ All notable changes to tvBro. Versions follow `MAJOR.MINOR.PATCH`; the Android a
 
 ## 0.3.5
 
-A security update of libraries; no new features. Update if you save recordings to a network share.
+A security update of libraries, and a fix for recordings to a network share; no new features.
 
 ### Security
 - **Network share (SMB)**, Android and desktop: Bouncy Castle 1.85 replaces 1.80, which has six published
@@ -26,7 +26,12 @@ A security update of libraries; no new features. Update if you save recordings t
   that ship in the Android and desktop apps with the OSV database and fails on a known advisory.
 
 ### Fixed
+- **Android, network share (SMB)**: saving to a share that needs a user name and password failed in the published
+  app. The build left out the code for the login, so the recording stayed on the device and was listed as
+  done without a message. We confirmed this in 0.3.4; earlier releases were built with the same rules. Recordings
+  that stayed on the device are not copied to the share afterwards. The desktop app is not affected.
 - Release workflow: only the Android, Windows and Raspberry Pi packages go into a release.
+
 ## 0.3.4 (Android)
 
 ### Added
