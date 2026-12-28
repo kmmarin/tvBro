@@ -11,7 +11,7 @@ plugins {
 
 // Version: one place, overridable from CI with -Ptvbro.version=1.2.3 (the release tag without the "v").
 // versionCode = major * 10000 + minor * 100 + patch, so 0.1.0 -> 100, 1.2.3 -> 10203 (minor and patch stay below 100).
-val tvbroVersion = (findProperty("tvbro.version") as String?)?.removePrefix("v") ?: "0.3.3"
+val tvbroVersion = (findProperty("tvbro.version") as String?)?.removePrefix("v") ?: "0.3.5"
 fun versionCodeOf(v: String): Int {
     val p = v.substringBefore('-').split('.').map { it.toIntOrNull() ?: 0 } + listOf(0, 0, 0)
     require(p[1] < 100 && p[2] < 100) { "minor and patch must be below 100: $v" }
@@ -216,7 +216,9 @@ dependencies {
 
     constraints {
         // jcifs-ng 2.1.10 pulls bcprov 1.76 (CVE-2024-29857, CVE-2024-30171, CVE-2024-30172, CVE-2025-8916)
-        implementation("org.bouncycastle:bcprov-jdk18on:1.80") { because("security fixes over the 1.76 that jcifs-ng asks for") }
+        implementation("org.bouncycastle:bcprov-jdk18on:1.85") { because("security fixes over the 1.76 that jcifs-ng asks for") }
+        // Media3 / Work pull guava 33.0.0-android (GHSA-xxph-c9ww-hj94)
+        implementation("com.google.guava:guava:33.7.2-android") { because("security fix over the 33.0.0 that Media3 asks for") }
     }
 
     testImplementation("junit:junit:4.13.2")

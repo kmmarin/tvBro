@@ -1,0 +1,5 @@
+tvBro 0.3.5
+- Security update of libraries, no new features
+- Network share (SMB): a malicious share server could crash the app during login; fixed with Bouncy Castle 1.85
+- Fixed: recordings were not saved to a share that needs a user name and password
+- Newer Guava and Rust core libraries with published security fixes

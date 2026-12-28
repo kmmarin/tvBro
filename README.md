@@ -99,7 +99,7 @@ Security reports: see [SECURITY.md](SECURITY.md) (also lists the release signing
   is published while a known critical or high issue is open. The release workflow builds nothing
   unless the full CI passes for the release tag.
 - CI on every push and pull request: all tests (Android, desktop, web), secret scanning (gitleaks),
-  a dependency vulnerability scan (osv-scanner, plus GitHub's dependency graph alerts), Gradle wrapper
+  dependency vulnerability scans (osv-scanner, and the resolved Gradle libraries against OSV), Gradle wrapper
   validation, and a scan that refuses private addresses, home paths and keys in the code.
 - The web app's browser players (hls.js, mpegts.js) are downloaded at pinned versions and checked
   against SHA-256 hashes before use.
